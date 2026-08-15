@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal del Agente</title>
+  
+  <!-- Bootstrap 5.3 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* Pantalla de carga */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #0f172a url('https://i.postimg.cc/8C0VpW8m/CUADRADOLEGISGRIS2TRANSGAUSS2.png') repeat;
+      background-size: 200px 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-card {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      max-width: 90%;
+      width: 380px;
+    }
+
+    .spinner-custom {
+      width: 3rem;
+      height: 3rem;
+      border-width: 0.25em;
+      color: #38bdf8;
+    }
+
+    /* Contenedor del Iframe */
+    #iframe-container {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de Carga Inicial -->
+  <div id="loader" 
+       onmouseenter="hablarTexto('Portal del Agente. Cargando documentos.')" 
+       onfocus="hablarTexto('Portal del Agente. Cargando documentos.')" 
+       ontouchstart="hablarTexto('Portal del Agente. Cargando documentos.')">
+    <div class="loader-card">
+      <div class="spinner-border spinner-custom mb-3" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <h2 class="h4 fw-bold mb-2 text-white">Portal del Agente</h2>
+      <p class="text-secondary small mb-0 d-flex align-items-center justify-content-center gap-2">
+        <i class="bi bi-file-earmark-text-fill text-primary"></i>
+        Cargando documentos...
+      </p>
+    </div>
+  </div>
+
+  <!-- Contenedor con Iframe -->
+  <div id="iframe-container">
+    <iframe 
+      id="appScriptFrame"
+      src="https://script.google.com/macros/s/AKfycbzux5FewNpqzTrV6OArmmKRFyzKj5Rqc8ICtkGYfHDfkIj6tQ4dfipKBJhJioCAG8uY/exec" 
+      allow="geolocation; microphone; camera; clipboard-write;"
+      onload="ocultarLoader()">
+    </iframe>
+  </div>
+
+  <script>
+    // Función para lectura de voz accesible
+    function hablarTexto(texto) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel(); // Cancela lecturas anteriores
+        const mensaje = new SpeechSynthesisUtterance(texto);
+        mensaje.lang = 'es-AR';
+        mensaje.rate = 1.0;
+        window.speechSynthesis.speak(mensaje);
+      }
+    }
+
+    // Ocultar pantalla de carga cuando el iframe finalice la carga
+    function ocultarLoader() {
+      const loader = document.getElementById('loader');
+      if (loader) {
+        loader.classList.add('hidden');
+      }
+    }
+
+    // Respaldo de seguridad: Ocultar loader tras 10 segundos por si falla la señal onload
+    setTimeout(() => {
+      ocultarLoader();
+    }, 10000);
+  </script>
+</body>
+</html>
